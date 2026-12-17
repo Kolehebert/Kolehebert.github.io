@@ -21,10 +21,10 @@ const elements = ["wind", "earth", "fire", "water"];
 let nextId = 1;
 
 const spells = {
-  wind:  { speed: 500, damage: 12, radius: 7, color: "#b8f2e6" },
-  earth: { speed: 220, damage: 32, radius: 13, color: "#b08968" },
-  fire:  { speed: 360, damage: 24, radius: 9, color: "#ff6b35" },
-  water: { speed: 300, damage: 17, radius: 12, color: "#4ea8de" }
+  wind:  { speed: 500, damage: 8, cooldown: 250, radius: 7, color: "#b8f2e6" },
+  earth: { speed: 220, damage: 34, cooldown: 850, radius: 13, color: "#b08968" },
+  fire:  { speed: 360, damage: 30, cooldown: 650, radius: 9, color: "#ff6b35" },
+  water: { speed: 300, damage: 26, cooldown: 450, radius: 12, color: "#4ea8de" }
 };
 
 function send(ws, message) {
@@ -203,8 +203,8 @@ function updateRoom(room, dt, now) {
     p.x = Math.max(20, Math.min(780, p.x + (p.moveX / length) * 220 * dt));
     p.y = Math.max(20, Math.min(480, p.y + (p.moveY / length) * 220 * dt));
 
-    if (p.castRequested && now - p.lastCast >= 450) {
-      const spell = spells[p.element];
+    const spell = spells[p.element];
+    if (p.castRequested && now - p.lastCast >= spell.cooldown) {
       room.projectiles.push({
         owner: p.id,
         x: p.x + p.aimX * 22,

@@ -18,3 +18,12 @@ file server or GitHub Pages will not start a multiplayer game.
 
 Move with WASD or the arrow keys, aim with the mouse, and click to cast. Choose
 Wind, Earth, Fire, or Water with the selector or keys 1–4.
+
+## Element balance
+
+| Element | Damage | Cooldown |
+| --- | ---: | ---: |
+| Wind | 8 | 250 ms |
+| Water | 26 | 450 ms |
+| Fire | 30 | 650 ms |
+| Earth | 34 | 850 ms |
